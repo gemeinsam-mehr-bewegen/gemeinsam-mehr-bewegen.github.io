@@ -38,7 +38,7 @@
   function geruestZeigen() {
     app.innerHTML =
       '<header class="h-kopf"><p class="h-vorzeile">Admin</p><h1>Zugänge und Inhalte</h1></header>' +
-      '<label class="h-feld h-suche"><span>Suchen</span><input id="suche" type="search" placeholder="Name oder E-Mail"></label>' +
+      '<label class="h-feld h-suche"><span>Suchen</span><input id="suche" type="search" placeholder="Name, @Benutzername oder Partnernummer"></label>' +
       '<section class="h-karte" id="liste-wartend"></section>' +
       '<section class="h-karte" id="liste-frei"></section>' +
       '<section class="h-karte" id="liste-aus"></section>' +
@@ -57,7 +57,7 @@
 
   /* ---------- Freigaben ---------- */
   function personenLaden() {
-    return S.rest("profiles?select=id,name,telegram_name,status,erstellt_am,entschieden_am,entschieden_von&order=erstellt_am.desc").then(function (p) {
+    return S.rest("profiles?select=id,name,telegram_name,partnernummer,status,erstellt_am,entschieden_am,entschieden_von&order=erstellt_am.desc").then(function (p) {
       personen = p || [];
       listenZeigen();
     });
@@ -70,7 +70,8 @@
       abgelehnt: [["frei", "Doch freigeben", ""]],
       gesperrt: [["frei", "Wieder freigeben", ""]]
     }[p.status] || [];
-    var info = (p.telegram_name ? "@" + esc(p.telegram_name) + " · " : "") + "angemeldet " + datum(p.erstellt_am) +
+    var info = (p.partnernummer ? "Partnernummer <strong>" + esc(p.partnernummer) + "</strong> · " : (p.status === "wartend" ? "noch keine Partnernummer · " : "")) +
+      (p.telegram_name ? "@" + esc(p.telegram_name) + " · " : "") + "angemeldet " + datum(p.erstellt_am) +
       (p.entschieden_am ? " · " + ({ frei: "freigegeben", abgelehnt: "abgelehnt", gesperrt: "gesperrt", wartend: "zurückgesetzt" }[p.status] || "") + " " + datum(p.entschieden_am) + (p.entschieden_von ? " von " + esc(p.entschieden_von) : "") : "");
     return '<div class="h-person"><div><div class="h-person-name">' + esc(p.name || "(ohne Namen)") + '</div><div class="h-person-info">' + info + '</div></div>' +
       '<div class="h-person-knoepfe">' + knoepfe.map(function (k) {
@@ -80,7 +81,7 @@
 
   function listenZeigen() {
     var gefiltert = personen.filter(function (p) {
-      return !suche || (p.name || "").toLowerCase().indexOf(suche) >= 0 || (p.telegram_name || "").toLowerCase().indexOf(suche) >= 0;
+      return !suche || (p.name || "").toLowerCase().indexOf(suche) >= 0 || (p.telegram_name || "").toLowerCase().indexOf(suche) >= 0 || (p.partnernummer || "").indexOf(suche) >= 0;
     });
     function block(id, titel, filter, leer) {
       var l = gefiltert.filter(filter);

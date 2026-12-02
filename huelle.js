@@ -59,7 +59,7 @@
         '<label class="h-haken"><input type="checkbox" id="f-ds"><span>Ich habe den <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzhinweis</a> gelesen.</span></label>' +
         '<button class="h-knopf" type="button" id="tg-los">Mit Telegram anmelden</button>' +
         '<p class="h-meldung" id="meldung">' + esc(meldung || "") + '</p>' +
-        '<p class="h-leise">Telegram öffnet sich. Tippe dort auf „Start“ und bestätige mit „Ja, das bin ich“. Danach kommst du hierher zurück.</p>' +
+        '<p class="h-leise">Halte bitte deine RINGANA-Partnernummer bereit. Telegram öffnet sich. Tippe dort auf „Start“, bestätige mit „Ja, das bin ich“ und schick dem Bot deine Partnernummer. Danach kommst du hierher zurück.</p>' +
         '<p class="h-leise">Du hast kein Telegram? Dann sprich bitte deine Mentorin bzw. deinen Mentor an.</p>' +
       '</section>'
     );
@@ -84,7 +84,7 @@
     var v = laufenderVorgang();
     if (!v) { schreiben(WARTE_KEY, null); return zeigeAnmeldung(meldung); }
     zeige(
-      kopf("Anmeldung", "Bestätige in Telegram", "Tippe im Bot auf „Start“ und dann auf <strong>„Ja, das bin ich“</strong>. Diese Seite merkt es von selbst.") +
+      kopf("Anmeldung", "Bestätige in Telegram", "Tippe im Bot auf „Start“ und dann auf <strong>„Ja, das bin ich“</strong>. Beim ersten Mal fragt dich der Bot nach deiner RINGANA-Partnernummer. Diese Seite merkt von selbst, wenn du fertig bist.") +
       '<section class="h-karte">' +
         '<a class="h-knopf" id="tg-auf" href="' + esc(telegramLink(v.schluessel)) + '">Telegram öffnen</a>' +
         '<p class="h-meldung" id="meldung">' + esc(meldung || "") + '</p>' +
